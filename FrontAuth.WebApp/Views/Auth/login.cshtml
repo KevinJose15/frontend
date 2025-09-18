@@ -1,0 +1,38 @@
+﻿@model FrontAuth.WebApp.DTOs.UsuarioDTOs.UsuarioLoginDTO
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<h3 class="mb-3">Login</h3>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+@if (TempData["RegOk"] is string ok && !string.IsNullOrWhiteSpace(ok))
+{
+    <div class="alert alert-success">@ok</div>
+}
+
+<form asp-action="Login" method="post" class="card card-body shadow-sm">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" autocomplete="username" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="d-grid gap-2">
+        <button class="btn btn-primary">Entrar</button>
+        <a asp-action="Registrar" class="btn btn-outline-secondary">Crear cuenta</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
